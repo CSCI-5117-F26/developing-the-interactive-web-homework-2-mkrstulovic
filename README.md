@@ -11,7 +11,7 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<https://developing-the-interactive-web-homework-2-mkrstulovi-asx6wp6dd.vercel.app/>
+<https://developing-the-interactive-web-home-seven.vercel.app/>
 
 ## Challenge Task
 
