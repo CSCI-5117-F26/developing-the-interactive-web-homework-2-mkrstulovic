@@ -11,12 +11,12 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-<https://TODO.com/>
+<https://developing-the-interactive-web-homework-2-mkrstulovi-asx6wp6dd.vercel.app/>
 
 ## Challenge Task
 
-* I started the challenge task: [yes]
-* I completed the challenge task: [yes]
+* I started the challenge task: YES
+* I completed the challenge task: YES
 
 
 ## Any Extra Notes?
