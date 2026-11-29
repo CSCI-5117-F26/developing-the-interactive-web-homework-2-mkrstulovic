@@ -1,9 +1,9 @@
 <script lang="ts">
+  import TodoList from "#lib/components/reuse/TodoList.svelte";
   import { authClient } from "#lib/auth.client.ts";
 	import { refreshAll } from "$app/navigation";
-  import CategoryFilter from "#lib/CategoryFilter.svelte";
-  import SignOut from "#lib/SignOut.svelte";
-  let catFilter: CategoryFilter;
+	import Textarea from "#lib/components/ui/textarea/textarea.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
   const session = authClient.useSession();
   const {data} = $props()
   let todos = $derived(data.todos)
@@ -19,7 +19,7 @@
     const result = await res.json();
     refreshAll();
   }
-  async function mark_todo_done(todo_id: String) {
+  async function mark_todo_done(todo_id: string) {
     const res = await fetch(`/todos`, {
       method: 'PATCH',
       body: JSON.stringify({mark_done: todo_id}),
@@ -29,30 +29,14 @@
     refreshAll();
   }
 </script>
-<SignOut />
 
-<h1>TODOS</h1>
-<h2>Hello {$session?.data?.user?.name}</h2>
-<a href="/done">See Completed To-Do Items</a>
+<h1 class="text-primary text-center text-xl font-bold">To-Do or Not To-Do</h1>
+<p class="text-accent text-center">See your unfinished to-dos and add new ones!</p>
+<h2>Hi {$session?.data?.user?.name}! This is what you need to do:</h2>
 
-<CategoryFilter bind:this={catFilter} base_url={'todos'} />
-<button onclick={() => catFilter.reload()}> Refresh categories </button>
+<div>
+  <Textarea class="mt-2 mb-2" placeholder="Add a new to-do item here..." maxlength={500} bind:value={todo_to_add} />
+  <Button class="mb-10" onclick={add_todo} >Add New To-Do</Button>
+</div>
 
-<input type='textarea' placeholder="Add a new to-do item here..." maxlength="500" bind:value={todo_to_add} />
-<button onclick={add_todo} >Add New To-Do</button>
-{#if todos.length > 0}
-<table>
-  <thead>
-    <tr><th>Desc</th><th>Done?</th></tr>
-    </thead>
-    <tbody>
-  {#each todos as todo (todo.id) }
-  <tr>
-    <td><a href="/todo/{todo.id}">{todo.desc}</a></td>
-    <td><button onclick={() => mark_todo_done(todo.id)}>Mark Complete?</button></td></tr>
-  {/each}
-  </tbody>
-</table>
-{:else }
-no todos
-{/if}
+<TodoList {todos} onmarkdone={mark_todo_done} />

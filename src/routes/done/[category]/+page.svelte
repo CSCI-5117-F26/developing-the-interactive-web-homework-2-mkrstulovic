@@ -1,37 +1,14 @@
 <script lang="ts">
+  import TodoList from "#lib/components/reuse/TodoList.svelte";
   import { authClient } from "#lib/auth.client.ts";
-  import CategoryFilter from "#lib/CategoryFilter.svelte";
-	import SignOut from "#lib/SignOut.svelte";
-  let catFilter: CategoryFilter;
   const session = authClient.useSession();
   const {data} = $props();
   let todos = $derived(data.todos);
 
 </script>
 
-<SignOut />
+<h1 class="text-primary text-center text-xl font-bold">To-Do or Not To-Do</h1>
+<p class="text-accent text-center">See how far you've come!</p>
+<h2 class="mb-2">Hi {$session?.data?.user?.name}! This is what you DON'T need to do (you've already done it!):</h2>
 
-<h1>TODOS</h1>
-<h2>Hello {$session?.data?.user?.name}</h2>
-<a href="/todos">See Uncompleted To-Do Items</a>
-
-<CategoryFilter bind:this={catFilter} base_url={'done'}/>
-<button onclick={() => catFilter.reload()}> Refresh categories </button>
-
-
-{#if todos.length > 0}
-<table>
-  <thead>
-    <tr><th>Desc</th><th>Done?</th></tr>
-    </thead>
-    <tbody>
-  {#each todos as todo (todo.id) }
-  <tr>
-    <td><a href="/todo/{todo.id}">{todo.desc}</a></td>
-    <td>CHECKMARK</td></tr>
-  {/each}
-  </tbody>
-</table>
-{:else }
-no todos
-{/if}
+<TodoList {todos} />
