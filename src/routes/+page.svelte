@@ -14,7 +14,7 @@
   let create = $state(false);
   
   const session = authClient.useSession();
-  const label = $derived(create ? "Create New Account" : "Existing User");
+  const label = $derived(create ? "Existing User": "Create New Account" );
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
@@ -49,8 +49,9 @@
         <form onsubmit={submit}>
           <Field.Group>
             <Field.Set>
-              <Field.Legend>Please Sign Up</Field.Legend>
-              <Field.Description>Enter your unique email, password, and username.</Field.Description>
+              <Field.Legend>{create ? 'Please Sign Up' : 'Please Log In'}</Field.Legend>
+              <Field.Description>
+                {create ? 'Enter your unique email, password, and username.' : 'Enter your username and password.' }</Field.Description>
               <Field.Group>
                 {#if create}
                 <Field.Field>
