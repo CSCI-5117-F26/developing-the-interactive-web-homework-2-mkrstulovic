@@ -22,5 +22,10 @@ export async function handle({ event, resolve }) {
 		redirect(303, '/');
 	}
 
+  //If logged in and accessing root, redirect to todos
+  if (event.locals.user && event.route.id === '/') {
+    redirect(303, '/todos');
+  }
+
   return svelteKitHandler({ event, resolve, auth, building });
 }
